@@ -3,9 +3,12 @@ import pymupdf
 from search import load_page, find_matches
 from bug import Bug
 
+WORD = "timber"
+page_number = 0
+
 doc = pymupdf.open("document.pdf")
-img = load_page(doc, 0)
-boxes = find_matches(doc, 0, "timber")
+img = load_page(doc, page_number)
+boxes = find_matches(doc, page_number, WORD)
 
 pygame.init()
 screen = pygame.display.set_mode(img.get_size())
@@ -26,6 +29,12 @@ while running:
         if bug.move(boxes[current].center):
             found.append(boxes[current])
             current += 1
+    elif page_number + 1 < len(doc):
+        page_number += 1
+        img = load_page(doc, page_number)
+        boxes = find_matches(doc, page_number, WORD)
+        found = []
+        current = 0
 
     screen.blit(img, (0,0))
     for box in found:
