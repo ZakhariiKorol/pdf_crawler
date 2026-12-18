@@ -12,7 +12,7 @@ def load_page(doc, n):
 def find_matches(doc, n, word):
     page = doc[n]
     boxes = []
-    for r in page.search_for("timber"):
+    for r in page.search_for(word):
         boxes.append(pygame.Rect(r.x0 * scale, r.y0 * scale,
                                  r.width * scale, r.height * scale))
     return boxes
