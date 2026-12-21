@@ -2,6 +2,7 @@ import pygame
 import pymupdf
 from search import load_page, find_matches
 from bug import Bug
+from hunter import Hunter
 
 page_number = 0
 
@@ -17,13 +18,9 @@ clock = pygame.time.Clock()
 
 hunters = []
 for i in range(len(WORDS)):
-    hunters.append({
-        "bug": Bug(i * 150, 0, COLORS[i]),
-        "word": WORDS[i],
-        "boxes": find_matches(doc, page_number, WORDS[i]),
-        "found": [],
-        "current": 0
-    })
+    h = Hunter(WORDS[i], i * 150, 0, COLORS[i])
+    h.load(doc, page_number)
+    hunters.append(h)
 
 running = True
 while running:
@@ -32,25 +29,17 @@ while running:
             running = False
 
     for h in hunters:
-        if h["current"] < len(h["boxes"]):
-            if h["bug"].move(h["boxes"][h["current"]].center):
-                h["found"].append(h["boxes"][h["current"]])
-                h["current"] += 1
+        h.update()
                 
-    all_done = all(h["current"] >= len(h["boxes"]) for h in hunters)
-    if all_done and page_number + 1 < len(doc):
+    if all(h.is_done() for h in hunters) and page_number + 1 < len(doc):
         page_number += 1
         img = load_page(doc, page_number)
         for h in hunters:
-            h["boxes"] = find_matches(doc, page_number, h["word"])
-            h["found"] = []
-            h["current"] = 0
+            h.load(doc, page_number)
 
     screen.blit(img, (0,0))
     for h in hunters:
-        for box in h["found"]:
-            pygame.draw.rect(screen, h["bug"].color, box, 2)
-        h["bug"].draw(screen)
+        h.draw(screen)
 
     pygame.display.flip()
     clock.tick(60)
