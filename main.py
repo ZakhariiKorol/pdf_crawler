@@ -1,6 +1,6 @@
 import pygame
 import pymupdf
-from search import load_page, find_matches
+from search import load_page
 from bug import Bug
 from hunter import Hunter
 import sys
