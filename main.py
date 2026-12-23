@@ -3,13 +3,19 @@ import pymupdf
 from search import load_page, find_matches
 from bug import Bug
 from hunter import Hunter
+import sys
 
 page_number = 0
 
 WORDS = ["timber", "panorama"]
 COLORS = [(220, 40, 40), (40, 80, 220)]
 
-doc = pymupdf.open("document.pdf")
+if len(sys.argv) < 2:
+    print("Usage: python main.py file.pdf")
+    raise SystemExit
+
+path = sys.argv[1]
+doc = pymupdf.open(path)
 img = load_page(doc, page_number)
 
 pygame.init()
