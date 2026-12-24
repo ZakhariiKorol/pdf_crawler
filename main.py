@@ -6,17 +6,20 @@ import sys
 
 page_number = 0
 
-COLORS = [(220, 40, 40), (40, 80, 220)]
+COLORS = [(220, 40, 40), (40, 80, 220), (40, 220, 40)]
 
-if len(sys.argv) < 4:
-    print("Usage: python main.py file.pdf search_word1 search_word2")
+if len(sys.argv) < 3:
+    print("Usage: python main.py file.pdf search_word1, etc.")
     raise SystemExit
 
 path = sys.argv[1]
 doc = pymupdf.open(path)
 img = load_page(doc, page_number)
 
-WORDS = [sys.argv[2], sys.argv[3]]
+WORDS = sys.argv[2:]
+if len(WORDS) > len(COLORS):
+    print("Too many words, max n of words is 3")
+    raise SystemExit
 
 pygame.init()
 screen = pygame.display.set_mode(img.get_size())
