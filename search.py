@@ -1,5 +1,4 @@
 import pygame
-import pymupdf
 
 DPI = 70
 scale = DPI / 72
