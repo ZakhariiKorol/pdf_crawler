@@ -3,6 +3,7 @@ import pymupdf
 from search import load_page
 from hunter import Hunter
 import sys
+import json
 
 page_number = 0
 
@@ -52,3 +53,10 @@ while running:
 
     pygame.display.flip()
     clock.tick(60)
+
+all_results = []
+for h in hunters:
+    all_results.extend(h.results)
+
+with open("results.json", "w", encoding="utf-8") as f:
+    json.dump(all_results, f, indent=2, ensure_ascii=False)
